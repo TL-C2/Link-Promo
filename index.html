@@ -174,6 +174,92 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
 .sidebar-toggle { display: none !important; }
 .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(30,40,90,.35); z-index: 150; backdrop-filter: blur(4px); }
 
+/* ── FATTURE (fac-simile codice di migrazione) ── */
+#fatt-fab {
+  position: fixed; bottom: 80px; right: 24px; z-index: 500;
+  background: linear-gradient(135deg, #3B6FF0, #7C3AED);
+  color: #fff; border: none; border-radius: 50px;
+  padding: 14px 22px; font-size: 13px; font-weight: 800;
+  cursor: pointer; font-family: var(--font);
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 24px rgba(59,111,240,0.35);
+  transition: transform .13s, box-shadow .13s;
+}
+#fatt-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(59,111,240,0.45); }
+#fatt-fab:active { transform: scale(.97); }
+
+#fatt-overlay {
+  display: none; position: fixed; inset: 0; z-index: 600;
+  background: rgba(26,29,46,0.45); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 16px;
+}
+#fatt-overlay.open { display: flex; }
+#fatt-popup {
+  background: #fff; border-radius: 20px; width: 100%; max-width: 500px;
+  max-height: 94vh; display: flex; flex-direction: column;
+  box-shadow: 0 24px 60px rgba(26,29,46,0.25); overflow: hidden;
+  animation: popIn .18s ease; transition: max-width .2s;
+}
+#fatt-popup.viewer { max-width: 980px; height: 94vh; }
+.fatt-header {
+  background: linear-gradient(135deg, #3B6FF0, #7C3AED);
+  padding: 16px 20px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.fatt-header h3 { color: #fff; font-size: 16px; font-weight: 800; flex: 1; }
+.fatt-hbtn {
+  background: rgba(255,255,255,.18); border: none; color: #fff;
+  width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background .13s;
+}
+.fatt-hbtn:hover { background: rgba(255,255,255,.32); }
+.fatt-body { padding: 20px 22px 24px; overflow-y: auto; }
+.fatt-group-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--muted); margin: 6px 0 10px;
+}
+.fatt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.fatt-op {
+  display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+  background: var(--surface2); border: 1.5px solid var(--border); border-radius: 50px;
+  cursor: pointer; font-family: var(--font); font-size: 13px; font-weight: 800; color: var(--text);
+  transition: transform .12s, border-color .12s, background .12s;
+}
+.fatt-op:hover { transform: translateY(-2px); background: #fff; border-color: var(--accent); }
+
+/* viewer */
+.fatt-info {
+  background: #FFF8E1; border-bottom: 1px solid #F5E1A4; padding: 10px 20px;
+  font-size: 13px; color: #6B5300; line-height: 1.45; flex-shrink: 0;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.fatt-info b { color: #4a3a00; }
+.fatt-info .goto {
+  margin-left: auto; background: #F0B800; color: #3d2f00; border: none; border-radius: 50px;
+  padding: 7px 14px; font-family: var(--font); font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.fatt-info .goto:hover { background: #ffc61a; }
+.fatt-toolbar {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface2); flex-shrink: 0;
+}
+.fatt-tbtn {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 50px;
+  padding: 6px 14px; font-family: var(--font); font-size: 12px; font-weight: 800;
+  color: var(--text); cursor: pointer; transition: border-color .12s, background .12s;
+}
+.fatt-tbtn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+.fatt-tbtn:disabled { opacity: .4; cursor: default; }
+.fatt-pageinfo { font-size: 12px; font-weight: 800; color: var(--muted); min-width: 84px; text-align: center; }
+.fatt-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+#fatt-canvas-wrap { flex: 1; overflow: auto; background: #e8eaed; padding: 14px; position: relative; min-height: 0; }
+#fatt-canvas-wrap canvas { display: block; margin: 0 auto; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,.18); }
+#fatt-loading, #fatt-error {
+  position: absolute; inset: 0; display: none; flex-direction: column; align-items: center;
+  justify-content: center; gap: 12px; text-align: center; padding: 24px; background: #e8eaed;
+  font-size: 13px; color: var(--muted); font-weight: 600;
+}
+#fatt-error { font-size: 14px; }
+
 /* ── CHECKER IBAN ── */
 #iban-fab {
   position: fixed; bottom: 24px; right: 24px; z-index: 500;
@@ -486,6 +572,38 @@ const DATI = {
         <div class="ph-icon">📄</div>
         <div class="ph-title">Seleziona un'offerta</div>
         <div class="ph-sub">Usa il menu a sinistra per scegliere il tipo di offerta</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="fatt-fab" onclick="apriFatture()">🧾 Fatture</button>
+
+<div id="fatt-overlay" onclick="if(event.target===this) chiudiFatture()">
+  <div id="fatt-popup">
+    <div class="fatt-header">
+      <button class="fatt-hbtn" id="fatt-back" style="display:none" onclick="fattTornaLista()" title="Torna alla lista">←</button>
+      <h3 id="fatt-title">🧾 Fatture — codice di migrazione</h3>
+      <button class="fatt-hbtn" onclick="chiudiFatture()">✕</button>
+    </div>
+
+    <div class="fatt-body" id="fatt-list-view"></div>
+
+    <div id="fatt-viewer" style="display:none; flex-direction:column; flex:1; min-height:0;">
+      <div class="fatt-info" id="fatt-info"></div>
+      <div class="fatt-toolbar">
+        <button class="fatt-tbtn" id="fatt-prev" onclick="fattPagina(-1)">◀</button>
+        <span class="fatt-pageinfo" id="fatt-pageinfo"></span>
+        <button class="fatt-tbtn" id="fatt-next" onclick="fattPagina(1)">▶</button>
+        <span class="fatt-sep"></span>
+        <button class="fatt-tbtn" onclick="fattZoom(-0.25)">−</button>
+        <span class="fatt-pageinfo" id="fatt-zoominfo" style="min-width:48px"></span>
+        <button class="fatt-tbtn" onclick="fattZoom(0.25)">+</button>
+      </div>
+      <div id="fatt-canvas-wrap">
+        <div id="fatt-loading"><div class="spinner"></div>Caricamento fattura...</div>
+        <div id="fatt-error"></div>
+        <canvas id="fatt-canvas"></canvas>
       </div>
     </div>
   </div>
@@ -854,6 +972,219 @@ function chiudiSidebar() {
 }
 
 mostraSchermo('screen-tipo');
+</script>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  FATTURE FAC-SIMILE — dove trovare il codice di migrazione
+//
+//  I PDF vanno caricati nella stessa repository GitHub dei
+//  volantini (cartella principale) con questi nomi:
+//  FATTURA_VODAFONE.pdf, FATTURA_WIND.pdf, ecc.
+//
+//  page   = pagina dove si trova il codice di migrazione
+//  extra  = quante righe sotto l'etichetta evidenziare
+//           (serve quando il codice è scritto sotto l'etichetta)
+// ══════════════════════════════════════════════════════════
+const FATTURE = {
+  consumer: {
+    label: "Residenziale",
+    items: [
+      { id: "tim",      nome: "TIM",      colore: "#1A5FD4", file: "FATTURA_TIM.pdf",      page: 1, extra: 0,
+        dove: "Pagina 1, riquadro «Informazioni linea», voce «Codice migrazione»" },
+      { id: "wind",     nome: "WindTre",  colore: "#E63333", file: "FATTURA_WIND.pdf",     page: 2, extra: 0,
+        dove: "Pagina 2, in fondo alla pagina, sezione «Codice di migrazione»" },
+      { id: "vodafone", nome: "Vodafone", colore: "#C2002F", file: "FATTURA_VODAFONE.pdf", page: 2, extra: 0,
+        dove: "Pagina 2, sotto «Rete Fissa», voce «Codice di migrazione»" },
+    ]
+  },
+  business: {
+    label: "Business",
+    items: [
+      { id: "tim_b",     nome: "TIM Business",     colore: "#1A5FD4", file: "FATTURA_TIM_BUSINESS.pdf",     page: 2, extra: 0,
+        dove: "Pagina 2, sotto «Linee Fisse», voce «Cod. Migrazione»" },
+      { id: "wind_b",    nome: "WindTre Business", colore: "#E63333", file: "FATTURA_WIND_BUSINESS.pdf",    page: 3, extra: 1,
+        dove: "Pagina 3, sezione «Riepilogo codici di migrazione», colonna «Codice Migrazione»" },
+      { id: "fastweb_b", nome: "Fastweb Business", colore: "#F0B800", file: "FATTURA_FASTWEB_BUSINESS.pdf", page: 1, extra: 1,
+        dove: "Pagina 1, riquadro «Dati», voce «Codice di Migrazione»" },
+    ]
+  }
+};
+
+const fx = { doc: null, file: null, item: null, page: 1, zoom: 1, cache: {}, task: null };
+
+function apriFatture() {
+  fattTornaLista();
+  document.getElementById('fatt-overlay').classList.add('open');
+}
+function chiudiFatture() {
+  document.getElementById('fatt-overlay').classList.remove('open');
+  fattTornaLista();
+}
+
+function fattTornaLista() {
+  document.getElementById('fatt-popup').classList.remove('viewer');
+  document.getElementById('fatt-viewer').style.display = 'none';
+  document.getElementById('fatt-back').style.display = 'none';
+  document.getElementById('fatt-title').textContent = '🧾 Fatture — codice di migrazione';
+  const list = document.getElementById('fatt-list-view');
+  list.style.display = 'block';
+  list.innerHTML = Object.entries(FATTURE).map(([k, g]) => `
+    <div class="fatt-group-label">${g.label}</div>
+    <div class="fatt-grid">
+      ${g.items.map(it => `<button class="fatt-op" onclick="apriFattura('${k}','${it.id}')">
+        <span class="gdot" style="background:${it.colore}"></span>${it.nome}</button>`).join('')}
+    </div>`).join('') +
+    `<div style="font-size:12px;color:var(--muted);line-height:1.5">Scegli il gestore dal quale proviene il cliente: ti mostro un fac-simile della fattura con il codice di migrazione evidenziato.</div>`;
+}
+
+async function apriFattura(cat, id) {
+  const it = FATTURE[cat].items.find(x => x.id === id);
+  fx.item = it; fx.zoom = 1; fx.page = it.page;
+  document.getElementById('fatt-list-view').style.display = 'none';
+  document.getElementById('fatt-popup').classList.add('viewer');
+  document.getElementById('fatt-viewer').style.display = 'flex';
+  document.getElementById('fatt-back').style.display = 'flex';
+  document.getElementById('fatt-title').innerHTML = `<span class="gdot" style="background:${it.colore}"></span>&nbsp; Fattura ${it.nome}`;
+  fattAggiornaInfo();
+
+  const err = document.getElementById('fatt-error');
+  const load = document.getElementById('fatt-loading');
+  err.style.display = 'none'; load.style.display = 'flex';
+  document.getElementById('fatt-canvas').style.visibility = 'hidden';
+  try {
+    if (!fx.cache[it.file]) {
+      fx.cache[it.file] = await pdfjsLib.getDocument({ url: BASE + it.file, withCredentials: false }).promise;
+    }
+    fx.doc = fx.cache[it.file];
+    fx.file = it.file;
+    load.style.display = 'none';
+    await fattRender();
+  } catch (e) {
+    load.style.display = 'none';
+    err.style.display = 'flex';
+    err.innerHTML = `<div style="font-size:42px">📂</div><b style="color:var(--text)">Fattura non disponibile</b>
+      <div style="max-width:340px">Carica il file <b>${it.file}</b> nella repository GitHub delle offerte, poi riprova.</div>`;
+  }
+}
+
+function fattAggiornaInfo() {
+  const it = fx.item;
+  const info = document.getElementById('fatt-info');
+  const qui = fx.page === it.page;
+  info.innerHTML = `<span>🔎 <b>Codice di migrazione:</b> ${it.dove}</span>` +
+    (qui ? '' : `<button class="goto" onclick="fattVaiAlCodice()">📍 Vai al codice</button>`);
+}
+function fattVaiAlCodice() { fx.page = fx.item.page; fattAggiornaInfo(); fattRender(); }
+
+function fattPagina(d) {
+  if (!fx.doc) return;
+  const n = Math.min(Math.max(fx.page + d, 1), fx.doc.numPages);
+  if (n === fx.page) return;
+  fx.page = n; fattAggiornaInfo(); fattRender();
+}
+function fattZoom(d) {
+  fx.zoom = Math.min(3, Math.max(0.5, fx.zoom + d));
+  fattRender();
+}
+
+async function fattRender() {
+  if (!fx.doc) return;
+  if (fx.task) { try { fx.task.cancel(); } catch (e) {} }
+  const wrap = document.getElementById('fatt-canvas-wrap');
+  const canvas = document.getElementById('fatt-canvas');
+  const page = await fx.doc.getPage(fx.page);
+  const base = page.getViewport({ scale: 1 });
+  const fit = (wrap.clientWidth - 28) / base.width;
+  const scale = fit * fx.zoom;
+  const vp = page.getViewport({ scale });
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.floor(vp.width * dpr);
+  canvas.height = Math.floor(vp.height * dpr);
+  canvas.style.width = vp.width + 'px';
+  canvas.style.height = vp.height + 'px';
+  canvas.style.visibility = 'visible';
+  const ctx = canvas.getContext('2d');
+  fx.task = page.render({ canvasContext: ctx, viewport: vp, transform: [dpr, 0, 0, dpr, 0, 0] });
+  try { await fx.task.promise; } catch (e) { return; }
+
+  document.getElementById('fatt-pageinfo').textContent = `Pag. ${fx.page} / ${fx.doc.numPages}`;
+  document.getElementById('fatt-zoominfo').textContent = Math.round(fx.zoom * 100) + '%';
+  document.getElementById('fatt-prev').disabled = fx.page <= 1;
+  document.getElementById('fatt-next').disabled = fx.page >= fx.doc.numPages;
+
+  if (fx.page === fx.item.page) {
+    const r = await fattEvidenzia(page, vp, ctx, dpr);
+    if (r) wrap.scrollTo({ top: Math.max(0, r.y - 90), behavior: 'smooth' });
+  }
+}
+
+// Cerca "migrazione" nel testo della pagina e lo evidenzia insieme al codice
+async function fattEvidenzia(page, vp, ctx, dpr) {
+  const tc = await page.getTextContent();
+  const items = tc.items
+    .filter(i => i.str && i.str.trim() && Math.abs(i.transform[1]) < 0.01 && Math.abs(i.transform[2]) < 0.01)
+    .map(i => {
+      const t = pdfjsLib.Util.transform(vp.transform, i.transform);
+      const h = Math.max(Math.hypot(t[2], t[3]), 6);
+      return { str: i.str, x: t[4], y: t[5], w: i.width * vp.scale, h };
+    });
+  const matches = items.filter(i => /migrazione/i.test(i.str));
+  if (!matches.length) return null;
+
+  const rects = [];
+  const reach = 320 * vp.scale;
+  const union = (arr) => ({
+    x1: Math.min(...arr.map(a => a.x)),
+    x2: Math.max(...arr.map(a => a.x + a.w)),
+    y1: Math.min(...arr.map(a => a.y - a.h)),
+    y2: Math.max(...arr.map(a => a.y + a.h * 0.25)),
+  });
+
+  matches.forEach(m => {
+    let cand0 = items.filter(i => Math.abs(i.y - m.y) < m.h * 0.6 && i.x >= m.x - 2 && i.x < m.x + reach)
+                     .sort((a, b) => a.x - b.x);
+    // si ferma quando c'è un grande spazio vuoto (es. un'altra colonna della fattura)
+    let line = [cand0[0]];
+    for (let q = 1; q < cand0.length; q++) {
+      const prev = line[line.length - 1];
+      if (cand0[q].x - (prev.x + prev.w) > 25 * vp.scale) break;
+      line.push(cand0[q]);
+    }
+    rects.push(union(line));
+    let ref = m;
+    for (let k = 0; k < fx.item.extra; k++) {
+      const cand = items.filter(i => i.y > ref.y + ref.h * 0.6 && i.y < ref.y + ref.h * 6 &&
+                                     i.x >= m.x - 5 && i.x < m.x + 200 * vp.scale);
+      if (!cand.length) break;
+      const ny = Math.min(...cand.map(c => c.y));
+      line = cand.filter(c => Math.abs(c.y - ny) < ref.h * 0.6);
+      rects.push(union(line));
+      ref = { ...line[0], y: ny };
+    }
+  });
+
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  rects.forEach(r => {
+    const pad = 4;
+    ctx.fillStyle = 'rgba(255, 214, 0, 0.38)';
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 2;
+    const x = r.x1 - pad, y = r.y1 - pad, w = r.x2 - r.x1 + pad * 2, h = r.y2 - r.y1 + pad * 2;
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeRect(x, y, w, h);
+  });
+  ctx.restore();
+  return { y: Math.min(...rects.map(r => r.y1)) };
+}
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('fatt-overlay').classList.contains('open') && fx.doc) fattRender();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { chiudiFatture(); }
+});
 </script>
 </body>
 </html>
